@@ -1,5 +1,6 @@
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
+import { getDatabaseUrl } from "@/lib/database-url";
 import * as schema from "./schema";
 
 const globalForDb = globalThis as unknown as {
@@ -12,7 +13,7 @@ const globalForDb = globalThis as unknown as {
  * `max: 1` is recommended for serverless (Vercel) to avoid connection storms.
  */
 export function getDb() {
-  const url = process.env.DATABASE_URL;
+  const url = getDatabaseUrl();
   if (!url) return null;
 
   if (!globalForDb.pg) {

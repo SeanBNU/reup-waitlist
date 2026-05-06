@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Database not configured. Set DATABASE_URL (e.g. Railway or Neon Postgres).",
+          "Database not configured. Set DATABASE_PUBLIC_URL or DATABASE_URL (Postgres).",
       },
       { status: 503 },
     );
